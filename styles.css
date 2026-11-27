@@ -1,0 +1,634 @@
+/* css styles */
+
+/* =========================
+   1. Global colors and fonts
+   ========================= */
+
+:root {
+  --cream: #fff3df;
+  --brown: #543225;
+  --burgundy: #87342b;
+  --gold: #efb96f;
+  --text: #30251f;
+}
+
+body {
+  background-color: #fdf3e8;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+}
+
+/* =========================
+   2. Navigation bar
+   ========================= */
+
+.navbar {
+  background-color: #fdf3e8 !important;
+  border-bottom: 2px solid var(--brown);
+  padding: 15px 30px;
+}
+
+.navbar-brand {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brown) !important;
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  color: var(--brown) !important;
+}
+
+/* Hide the default title on the homepage */
+
+body:has(.home-layout) #title-block-header {
+  display: none;
+}
+
+/* =========================
+   3. Homepage layout
+   ========================= */
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+/* =========================
+   4. Profile card
+   ========================= */
+
+.profile-card {
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: 4px 5px 0 #54322530;
+}
+
+.profile-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #dfc7a9;
+  border: 1px solid var(--brown);
+  border-radius: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #80634e;
+}
+
+.profile-title {
+  font-size: 24px;
+  text-align: center;
+  margin: 18px 0 5px;
+  border: none;
+}
+
+.profile-subtitle {
+  text-align: center;
+  line-height: 1.6;
+}
+
+.profile-links {
+  border-top: 1px solid #d8b693;
+  padding-top: 15px;
+}
+
+.profile-links p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+/* =========================
+   5. Main content window
+   ========================= */
+
+.main-panel {
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 5px 6px 0 #54322530;
+}
+
+.window-bar {
+  background: var(--burgundy);
+  padding: 12px 16px;
+  display: flex;
+  gap: 7px;
+}
+
+.window-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.window-dot.red {
+  background: #ff605c;
+}
+
+.window-dot.yellow {
+  background: #ffbd44;
+}
+
+.window-dot.green {
+  background: #70bc50;
+}
+
+.window-content {
+  padding: 28px 35px;
+  line-height: 1.7;
+}
+
+.window-content h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--brown);
+  border-bottom: 2px solid #e7bc90;
+  padding-bottom: 8px;
+}
+
+.updates-section {
+  margin-top: 30px;
+}
+
+/* =========================
+   6. Recent Updates timeline
+   ========================= */
+
+.timeline {
+  border-left: 2px solid #d9a58c;
+  margin: 25px 0 10px 8px;
+  padding-left: 25px;
+}
+
+.update-item {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.update-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--burgundy);
+  border-radius: 50%;
+}
+
+.update-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: #80634e;
+  margin-bottom: 5px;
+}
+
+.update-tag {
+  display: inline-block;
+  background-color: #f4cbb6;
+  color: var(--burgundy);
+  border-radius: 20px;
+  padding: 2px 12px;
+  margin-right: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================
+   7. Mobile layout
+   ========================= */
+
+@media (max-width: 768px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+  }
+
+  .profile-card {
+    max-width: 350px;
+    margin: auto;
+  }
+
+  .window-content {
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 10px 15px;
+  }
+}
+
+/* Fix homepage layout */
+
+.home-layout {
+  display: grid !important;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  width: 100%;
+  margin: 35px auto;
+}
+
+.home-layout > .profile-card {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  float: none !important;
+  width: 100%;
+  margin: 0;
+  color: var(--text);
+}
+
+.home-layout > .main-panel {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+
+.profile-card h2 {
+  color: var(--brown);
+}
+
+.navbar-container {
+  padding-left: 30px !important;
+  padding-right: 30px !important;
+}
+
+@media (max-width: 768px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-layout > .profile-card {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin: auto;
+  }
+
+  .home-layout > .main-panel {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+}
+
+
+/* =========================
+   Publications page
+   ========================= */
+
+body:has(.pub-layout) #title-block-header {
+  display: none;
+}
+
+.pub-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 50px;
+  max-width: 1250px;
+  margin: 30px auto;
+  align-items: start;
+}
+
+/* Profile sidebar */
+
+.pub-profile {
+  padding: 10px 25px 10px 0;
+  border-right: 1px solid #c9b297;
+  color: #543225;
+}
+
+.pub-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.pub-profile h2 {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  border: none;
+  margin: 12px 0;
+}
+
+.pub-profile p {
+  text-align: center;
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.pub-profile hr {
+  border-color: #bca286;
+  margin: 20px 0;
+}
+
+/* Social links */
+
+.pub-social-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pub-social-links li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.pub-social-links i {
+  width: 22px;
+  text-align: center;
+  color: #69584a;
+}
+
+.pub-social-links a {
+  color: #543225;
+  text-decoration: none;
+}
+
+.pub-social-links a:hover {
+  color: #b3473f;
+  text-decoration: underline;
+}
+
+/* Publications content */
+
+.pub-main {
+  min-width: 0;
+  padding: 10px 25px 30px 0;
+}
+
+.pub-main h1 {
+  font-size: 34px;
+  color: #543225;
+  margin-top: 0;
+}
+
+.pub-main h2 {
+  font-size: 23px;
+  color: #543225;
+  border-bottom: 1px solid #c9b297;
+  padding-bottom: 10px;
+  margin-top: 35px;
+}
+
+.pub-main p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.pub-main a {
+  color: #994b3e;
+}
+
+
+
+/* Mobile layout */
+
+@media (max-width: 900px) {
+  .pub-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .pub-profile {
+    max-width: 280px;
+    margin: auto;
+    border-right: none;
+    padding: 10px;
+  }
+
+  .pub-main {
+    padding: 15px;
+  }
+}
+
+/* Align navigation with page content */
+
+@media (min-width: 901px) {
+
+  body:has(.pub-layout) .navbar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body:has(.pub-layout) .navbar-container {
+    width: 77vw !important;
+    max-width: 1250px !important;
+    margin: 0 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .pub-layout {
+    width: 77vw;
+    max-width: 1250px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body:has(.pub-layout) .navbar-brand {
+    margin-left: 20px;
+  }
+
+  body:has(.pub-layout) .navbar-nav .nav-item:last-child .nav-link {
+    padding-right: 0;
+  }
+
+}
+
+
+
+
+/* Unify navigation font sizes */
+
+.navbar-brand,
+.navbar .nav-link {
+  font-size: 26px !important;
+}
+
+/* ==================== Teaching ==================== */
+
+.teaching-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.teaching-row p {
+    display: contents;
+}
+
+.course-name {
+    flex: 1;
+}
+
+.teaching-term {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: #896C57;
+    font-size: 0.9em;
+}
+
+.teaching-note {
+    margin-top: 20px;
+    margin-bottom: 32px;
+    font-size: 0.95em;
+    font-style: italic;
+    color: #795747;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .teaching-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* Teaching content refinement */
+
+.pub-main .teaching-row {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.pub-main .teaching-note p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.pub-main .teaching-term {
+    font-size: 15px;
+    color: #896C57;
+}
+
+/* Unified page scrolling */
+
+.pub-profile,
+.pub-main {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+}
+
+/* =========================
+   Research Publications
+   ========================= */
+
+.publication-entry {
+    margin-bottom: 28px;
+}
+
+.pub-main .publication-entry p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.paper-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #994b3e;
+}
+
+.publication-entry strong {
+    font-weight: 700;
+    color: #30251f;
+}
+
+.publication-entry em {
+    color: #69584a;
+}
+
+.publication-entry a {
+    display: inline-block;
+    font-size: 14px;
+    color: #994b3e;
+    border: 1px solid #c9b297;
+    border-radius: 4px;
+    padding: 1px 10px;
+    margin-top: 4px;
+    text-decoration: none;
+}
+
+.publication-entry a:hover {
+    background: #994b3e;
+    color: #ffffff;
+    border-color: #994b3e;
+}
+
+/* =========================
+   Research page
+   ========================= */
+
+/* Paper titles */
+
+.pub-main .paper-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #994b3e;
+    line-height: 1.5;
+}
+
+/* Publication spacing */
+
+.pub-main p:has(.paper-title) {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 30px;
+}
+
+/* Conference names */
+
+.pub-main p:has(.paper-title) em {
+    color: #69584a;
+    font-size: 15px;
+}
+
+/* DOI buttons */
+
+.pub-main a.paper-doi {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #994b3e;
+    border: 1px solid #c9b297;
+    border-radius: 4px;
+    padding: 0 8px;
+    margin-left: 8px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+/* DOI hover effect */
+
+.pub-main a.paper-doi:hover {
+    background: #994b3e;
+    color: #ffffff;
+    border-color: #994b3e;
+}
