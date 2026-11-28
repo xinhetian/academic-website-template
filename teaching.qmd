@@ -1,0 +1,159 @@
+
+---
+title: "Teaching"
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+---
+
+:::: {.pub-layout}
+
+::: {.pub-profile}
+
+```{=html}
+<img id="pub-photo"
+     class="pub-photo"
+     src="assets/images/Profile.jpg"
+     alt="Profile portrait">
+
+<h2 id="pub-name">Your Name</h2>
+
+<p id="pub-title">Ph.D. Student</p>
+
+<p id="pub-discipline">Your Major</p>
+
+<p id="pub-university">Your University</p>
+
+<hr>
+
+<ul class="pub-social-links" id="pub-social-links"></ul>
+
+<script src="homepage-content.js"></script>
+
+<script>
+(() => {
+  const data = window.homepageContent;
+  if (!data) return;
+
+  // Synchronize profile information
+
+  document.getElementById("pub-name").textContent =
+    data.name || "Your Name";
+
+  document.getElementById("pub-title").textContent =
+    data.title || "Ph.D. Student";
+
+  document.getElementById("pub-discipline").textContent =
+    data.discipline || "Your Major";
+
+  document.getElementById("pub-university").textContent =
+    data.university || "Your University";
+
+  const photo = document.getElementById("pub-photo");
+
+  photo.src = data.photo || "assets/images/Profile.jpg";
+  photo.alt = data.photoAlt || "Profile portrait";
+
+  // Synchronize contact information
+
+  const icons = {
+    email: "fa-solid fa-envelope",
+    linkedin: "fa-brands fa-linkedin",
+    github: "fa-brands fa-github",
+    scholar: "fa-brands fa-google-scholar",
+    orcid: "fa-brands fa-orcid"
+  };
+
+  const list = document.getElementById("pub-social-links");
+  list.replaceChildren();
+
+  function addRow(icon, label, url) {
+    const li = document.createElement("li");
+
+    const i = document.createElement("i");
+    i.className = icon;
+    li.append(i);
+
+    const valid = /^(https?:|mailto:)/i.test(url || "");
+
+    const text = document.createElement(
+      valid ? "a" : "span"
+    );
+
+    text.textContent = label;
+
+    if (valid) text.href = url;
+
+    li.append(text);
+    list.append(li);
+  }
+
+  addRow(
+    "fa-solid fa-location-dot",
+    data.location || "City, Country"
+  );
+
+  (data.links || []).forEach(link => {
+    addRow(
+      icons[link.icon] || icons.email,
+      link.label,
+      link.url
+    );
+  });
+
+  // Synchronize teaching institution
+
+  document.getElementById("teaching-university").textContent =
+    data.university || "Your University";
+
+})();
+</script>
+```
+
+:::
+
+::: {.pub-main}
+
+# Teaching
+
+## Teaching Assistant
+
+**[Your University]{#teaching-university}**
+
+::: {.teaching-row}
+[**COURSE 1000:** Introduction to Your Field]{.course-name}
+[Fall 2026]{.teaching-term}
+:::
+
+::: {.teaching-row}
+[**COURSE 2000:** Research Methods]{.course-name}
+[Spring 2026]{.teaching-term}
+:::
+
+::: {.teaching-row}
+[**COURSE 3000:** Data Analysis]{.course-name}
+[Fall 2025]{.teaching-term}
+:::
+
+::: {.teaching-row}
+[**COURSE 4000:** Advanced Topics]{.course-name}
+[Spring 2025]{.teaching-term}
+:::
+
+::: {.teaching-row}
+[**COURSE 5000:** Special Topics in Your Field]{.course-name}
+[Fall 2024]{.teaching-term}
+:::
+
+::: {.teaching-note}
+Led weekly discussion sections, facilitated classroom activities, held office hours, and provided feedback on student assignments.
+:::
+
+
+:::
+
+::::

@@ -1,0 +1,172 @@
+
+---
+title: "Your Name"
+navbar: false
+title-block-style: none
+format:
+  html:
+    theme: none
+    minimal: true
+    template: homepage-template.html
+---
+
+```{=html}
+<div class="study">
+
+  <!-- Header and Navigation -->
+
+  <header class="site-header">
+
+    <a class="nameplate"
+       href="index.html"
+       aria-label="Homepage">
+      Your Name
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+
+      <a class="nav-publications" href="Research.html">
+        <span>Research</span>
+      </a>
+
+      <a class="nav-teaching" href="teaching.html">
+        <span>Teaching</span>
+      </a>
+
+      <a class="nav-cv"
+         href="CV.pdf"
+         target="_blank"
+         rel="noopener">
+        <span>CV</span>
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- Profile Sidebar -->
+
+  <aside class="profile" aria-label="Profile">
+
+    <img class="portrait"
+         src="assets/images/Profile.jpg"
+         alt="Profile portrait">
+
+    <div class="profile-copy">
+
+      <h2 class="profile-title">Ph.D. Student</h2>
+
+      <p class="discipline">Your Major</p>
+
+      <ul class="social-links">
+
+        <li>
+          <span class="social-icon location"
+                aria-hidden="true"></span>
+          <span>Boston, MA</span>
+        </li>
+
+        <li>
+          <span class="social-icon email"
+                aria-hidden="true"></span>
+          <span>Email</span>
+        </li>
+
+        <li>
+          <span class="social-icon linkedin"
+                aria-hidden="true"></span>
+          <span>LinkedIn</span>
+        </li>
+
+        <li>
+          <span class="social-icon github"
+                aria-hidden="true"></span>
+          <span>GitHub</span>
+        </li>
+
+        <li>
+          <span class="social-icon scholar"
+                aria-hidden="true"></span>
+          <span>Google Scholar</span>
+        </li>
+
+        <li>
+          <span class="social-icon orcid"
+                aria-hidden="true"></span>
+          <span>ORCID</span>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </aside>
+
+  <!-- Main Content Panel -->
+
+  <main class="content-panel">
+
+    <div class="content-scroll"
+         tabindex="0"
+         role="region"
+         aria-label="About Me and Recent Updates">
+
+      <!-- About Me -->
+
+      <section class="about"
+               aria-labelledby="about-heading">
+
+        <h2 id="about-heading">
+          <span>About Me</span>
+        </h2>
+
+      </section>
+
+      <!-- Recent Updates -->
+
+      <section class="updates"
+               aria-labelledby="updates-heading">
+
+        <h2 id="updates-heading">
+          <span>Recent Updates</span>
+        </h2>
+
+        <ol class="timeline"></ol>
+
+      </section>
+
+    </div>
+
+    <!-- Scroll Controls -->
+
+    <div class="scroll-controls" hidden>
+
+      <button type="button"
+              data-scroll="up"
+              aria-label="Scroll content up">
+        ▲
+      </button>
+
+      <button type="button"
+              data-scroll="down"
+              aria-label="Scroll content down">
+        ▼
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- Decorative Layers -->
+
+  <div class="foreground-cat" aria-hidden="true"></div>
+  <div class="profile-paws" aria-hidden="true"></div>
+  <div class="panel-sparkles" aria-hidden="true"></div>
+
+</div>
+
+<!-- Homepage Configuration and Dynamic Rendering -->
+
+<script src="homepage-content.js"></script>
+<script src="homepage.js"></script>
+```

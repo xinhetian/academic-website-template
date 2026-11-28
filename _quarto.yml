@@ -1,0 +1,33 @@
+
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - home.css
+    - homepage-content.js
+    - homepage.js
+    - editor.html
+    - editor.js
+    - assets/
+    - CV.pdf
+
+website:
+  title: "Your Name"
+  search: false
+
+  navbar:
+    right:
+      - href: Research.qmd
+        text: Research
+      - href: CV.pdf
+        text: CV
+        target: _blank
+      - href: teaching.qmd
+        text: Teaching
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    page-layout: full
