@@ -710,3 +710,139 @@ h2 span::before {
     }
 
 }
+
+/* =========================
+   Template navigation buttons
+   ========================= */
+
+@media (min-width: 901px) {
+
+  .study .main-nav a {
+    position: absolute;
+    top: 1.7%;
+    height: 8.7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    box-sizing: border-box;
+
+    background: #fff5e8 !important;
+    border: 2px solid #745943;
+    border-radius: 1.1vw;
+    box-shadow: 0 3px 5px #38271955;
+
+    color: #30251f !important;
+    font-size: 1.4vw;
+    font-weight: 800;
+    text-decoration: none;
+
+    z-index: 20;
+  }
+
+  /* Research */
+
+  .study .main-nav a.nav-publications {
+    left: 64.4%;
+    width: 12.6%;
+  }
+
+  /* Teaching */
+
+  .study .main-nav a.nav-teaching {
+    left: 77.6%;
+    width: 12%;
+  }
+
+  /* CV */
+
+  .study .main-nav a.nav-cv {
+    left: 90%;
+    top: 1.7%;
+    width: 8.7%;
+    height: 8.7%;
+  }
+
+  /* Reset previous text overlays */
+
+  .study .main-nav a span {
+    position: static;
+    inset: auto;
+    width: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65vw;
+
+    background: transparent !important;
+    color: #30251f !important;
+
+    padding: 0;
+    font-size: 1.4vw;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  /* Navigation icons */
+
+  .study .main-nav a span::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.6vw;
+  }
+
+  .study .main-nav a.nav-publications span::before {
+    content: "\f5fd";
+    color: #994b3e;
+  }
+
+  .study .main-nav a.nav-teaching span::before {
+    content: "\f19d";
+    color: #994b3e;
+  }
+
+  .study .main-nav a.nav-cv span::before {
+    content: "\f15c";
+    color: #49382f;
+  }
+
+  /* Hover effect */
+
+  .study .main-nav a:hover {
+    background: #ead9c5 !important;
+  }
+}
+
+/* Template nameplate */
+
+@media (min-width: 901px) {
+
+  .study .nameplate {
+    left: 6.8%;
+    top: 2.7%;
+    width: 14.7%;
+    height: 7.4%;
+
+    transform: rotate(-5deg);
+
+    background: #ffead0 !important;
+    color: #493322 !important;
+
+    font-family: "Courier New", monospace;
+    font-size: 2.35vw;
+    font-weight: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+    z-index: 20;
+  }
+
+}

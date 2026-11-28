@@ -1,66 +1,84 @@
-// Edit here or export this file from editor.html.
+// Edit this file directly or use editor.html to customize your homepage.
+// Replace the example content with your own information.
+
 window.homepageContent = {
-  "name": "Xinhe Tian",
+  "name": "Your Name",
   "photo": "assets/images/Profile.jpg",
-  "photoAlt": "Portrait of Xinhe Tian",
+  "photoAlt": "Profile portrait",
   "title": "Ph.D. Student",
-  "discipline": "Information Science",
-  "location": "Ithaca, NY",
+  "discipline": "Your Major",
+  "university": "Your University",
+  "location": "Boston, MA",
+
   "links": [
     {
       "label": "Email",
       "icon": "email",
-      "url": "mailto:xt246@cornell.edu"
+      "url": "mailto:you@example.com"
     },
     {
       "label": "LinkedIn",
       "icon": "linkedin",
-      "url": "https://www.linkedin.com/in/xinhe-tian-a2a69a346/"
+      "url": ""
     },
     {
       "label": "GitHub",
       "icon": "github",
-      "url": "https://github.com/xinhetian"
+      "url": ""
     },
     {
       "label": "Google Scholar",
       "icon": "scholar",
-      "url": "https://scholar.google.com/citations?user=lDU8REsAAAAJ&hl=en&oi=ao"
+      "url": ""
     },
     {
       "label": "ORCID",
       "icon": "orcid",
-      "url": "https://orcid.org/0009-0003-0491-9428"
+      "url": ""
     }
   ],
+
   "about": [
-    "Xinhe Tian is a Ph.D. student in Information Science, advised by **Susan R. Fussell.**",
-    "My research focuses on human–AI interaction, computer-mediated communication, and how AI shapes people’s understanding, communication, and expression."
+    "I am a Ph.D. student in **[Your Department]** at **[Your University]**, advised by **[Your Advisor's Name]**.",
+    "My research interests include [Research Area 1], [Research Area 2], and [Research Area 3]. I am particularly interested in exploring [Your Research Topic]."
   ],
+
   "updates": [
     {
       "date": "2026-11-15",
       "label": "November 15, 2026",
-      "tag": "Publication",
-      "text": "Our paper **“Reader Practices with AI-Generated Illustrations from Visual Scaffolds to Interpretive Anchors”** was Published in HAI '26: Proceedings of the 14th International Conference on Human-Agent Interaction."
+      "tag": "PUBLICATION",
+      "text": "Our paper **[Paper Title]** has been accepted for publication at *[Conference or Journal Name]*."
+    },
+    {
+      "date": "2026-09-20",
+      "label": "September 20, 2026",
+      "tag": "PRESENTATION",
+      "text": "Presented our research on **[Research Topic]** at *[Conference Name]*."
+    },
+    {
+      "date": "2026-06-10",
+      "label": "June 10, 2026",
+      "tag": "PREPRINT",
+      "text": "Our new paper **[Paper Title]** is now available on arXiv."
+    },
+    {
+      "date": "2026-03-15",
+      "label": "March 15, 2026",
+      "tag": "AWARD",
+      "text": "Received the **[Award or Fellowship Name]** from [Organization Name]."
     },
     {
       "date": "2025-10-17",
       "label": "October 17, 2025",
-      "tag": "Publication",
-      "text": "Our paper **“Exploring the Effects of Real-Time Machine Translation and Transcription on Non-Native Speakers During Online Interviews”** was Published in CSCW Companion '25: Companion Publication of the 2025 Conference on Computer-Supported Cooperative Work and Social Computing."
+      "tag": "PRESS",
+      "text": "Our research on **[Research Topic]** was featured in *[Media Outlet]*."
     },
     {
-      "date": "2025-01-12",
-      "label": "January 12, 2025",
-      "tag": "Publication",
-      "text": "Our paper **“Assessing Human Evaluations of Cover Letters Written or Edited by AI and Non-Native English Speakers”** was published in GROUP '25: Companion Proceedings of the 2025 ACM International Conference on Supporting Group Work."
-    },
-    {
-      "date": "2024-08",
-      "label": "August 2024",
-      "tag": "PH.D.",
-      "text": "Started the Information Science Ph.D. program."
+      "date": "2025-08",
+      "label": "August 2025",
+      "tag": "EDUCATION",
+      "text": "Started my Ph.D. program in **[Your Department]** at [Your University]."
     }
   ]
 };

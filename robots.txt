@@ -1,1 +1,1 @@
-Sitemap: https://xinhetian.github.io/sitemap.xml
+Sitemap: https://xinhetian.github.io/academic-website-template/sitemap.xml

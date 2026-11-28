@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Teaching – Xinhe Tian</title>
+<title>Teaching – Your Name</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,7 +31,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./favicon.png" rel="icon" type="image/png">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -73,7 +72,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Xinhe Tian</span>
+    <span class="navbar-title">Your Name</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -129,19 +128,19 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="pub-layout">
 <div class="pub-profile">
-<p><img src="assets/images/Profile.jpg" class="pub-photo img-fluid"></p>
-<section id="xinhe-tian" class="level2">
-<h2 class="anchored" data-anchor-id="xinhe-tian">Xinhe Tian</h2>
-<p>Ph.D.&nbsp;Student</p>
-<p>Information Science</p>
-<p>Cornell University</p>
+<img id="pub-photo" class="pub-photo" src="assets/images/Profile.jpg" alt="Profile portrait">
+
+<h2 id="pub-name" class="anchored">Your Name</h2>
+
+<p id="pub-title">Ph.D. Student</p>
+
+<p id="pub-discipline">Your Major</p>
+
+<p id="pub-university">Your University</p>
+
 <hr>
-<ul class="pub-social-links" id="pub-social-links">
-  <li><i class="fa-solid fa-location-dot"></i> Ithaca, NY</li>
-  <li><i class="fa-solid fa-envelope"></i>
-    <a href="mailto:xt246@cornell.edu">Email</a>
-  </li>
-</ul>
+
+<ul class="pub-social-links" id="pub-social-links"></ul>
 
 <script src="homepage-content.js"></script>
 
@@ -149,6 +148,27 @@ ul.task-list li input[type="checkbox"] {
 (() => {
   const data = window.homepageContent;
   if (!data) return;
+
+  // Synchronize profile information
+
+  document.getElementById("pub-name").textContent =
+    data.name || "Your Name";
+
+  document.getElementById("pub-title").textContent =
+    data.title || "Ph.D. Student";
+
+  document.getElementById("pub-discipline").textContent =
+    data.discipline || "Your Major";
+
+  document.getElementById("pub-university").textContent =
+    data.university || "Your University";
+
+  const photo = document.getElementById("pub-photo");
+
+  photo.src = data.photo || "assets/images/Profile.jpg";
+  photo.alt = data.photoAlt || "Profile portrait";
+
+  // Synchronize contact information
 
   const icons = {
     email: "fa-solid fa-envelope",
@@ -163,58 +183,69 @@ ul.task-list li input[type="checkbox"] {
 
   function addRow(icon, label, url) {
     const li = document.createElement("li");
+
     const i = document.createElement("i");
     i.className = icon;
     li.append(i);
 
     const valid = /^(https?:|mailto:)/i.test(url || "");
-    const text = document.createElement(valid ? "a" : "span");
+
+    const text = document.createElement(
+      valid ? "a" : "span"
+    );
+
     text.textContent = label;
+
     if (valid) text.href = url;
+
     li.append(text);
     list.append(li);
   }
 
-  addRow("fa-solid fa-location-dot", data.location);
+  addRow(
+    "fa-solid fa-location-dot",
+    data.location || "City, Country"
+  );
 
   (data.links || []).forEach(link => {
-    addRow(icons[link.icon] || icons.email, link.label, link.url);
+    addRow(
+      icons[link.icon] || icons.email,
+      link.label,
+      link.url
+    );
   });
+
+  // Synchronize teaching institution
+
+  document.getElementById("teaching-university").textContent =
+    data.university || "Your University";
+
 })();
 </script>
-</section>
 </div>
 <section id="teaching" class="level1 pub-main">
 <h1>Teaching</h1>
 <section id="teaching-assistant" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-assistant">Teaching Assistant</h2>
-<p><strong>Cornell University</strong></p>
+<p><strong><span id="teaching-university">Your University</span></strong></p>
 <div class="teaching-row">
-<p><span class="course-name"><strong>INFO 2950:</strong> Introduction to Data Science</span> <span class="teaching-term">Fall 2026</span></p>
+<p><span class="course-name"><strong>COURSE 1000:</strong> Introduction to Your Field</span> <span class="teaching-term">Fall 2026</span></p>
 </div>
 <div class="teaching-row">
-<p><span class="course-name"><strong>COMM 2820:</strong> Research Methods in Communication Studies</span> <span class="teaching-term">Spring 2026</span></p>
+<p><span class="course-name"><strong>COURSE 2000:</strong> Research Methods</span> <span class="teaching-term">Spring 2026</span></p>
 </div>
 <div class="teaching-row">
-<p><span class="course-name"><strong>INFO 3350:</strong> Text Mining History and Literature</span> <span class="teaching-term">Fall 2025</span></p>
+<p><span class="course-name"><strong>COURSE 3000:</strong> Data Analysis</span> <span class="teaching-term">Fall 2025</span></p>
 </div>
 <div class="teaching-row">
-<p><span class="course-name"><strong>INFO 4940:</strong> Advanced NLP for Humanities Research</span> <span class="teaching-term">Spring 2025</span></p>
+<p><span class="course-name"><strong>COURSE 4000:</strong> Advanced Topics</span> <span class="teaching-term">Spring 2025</span></p>
 </div>
 <div class="teaching-row">
-<p><span class="course-name"><strong>INFO 4240:</strong> Designing Technology for Social Impact</span> <span class="teaching-term">Fall 2024</span></p>
+<p><span class="course-name"><strong>COURSE 5000:</strong> Special Topics in Your Field</span> <span class="teaching-term">Fall 2024</span></p>
 </div>
 <div class="teaching-note">
-<p>Independently led weekly discussion sections for INFO 2950, COMM 2820, INFO 3350, and INFO 4240.</p>
+<p>Led weekly discussion sections, facilitated classroom activities, held office hours, and provided feedback on student assignments.</p>
 </div>
-</section>
-<section id="teaching-development" class="level2">
-<h2 class="anchored" data-anchor-id="teaching-development">Teaching Development</h2>
-<div class="teaching-row">
-<p><span class="course-name"><strong>TA Development Consultant</strong></span> <span class="teaching-term">May 2025 to May 2026</span></p>
-</div>
-<p><em>Office of Inclusive Excellence, Cornell Engineering</em></p>
-<p>Organized and developed training workshops for teaching assistants.</p>
 </section>
 </section>
 </div>
@@ -295,7 +326,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/xinhetian\.github\.io\/");
+        var filterRegex = new RegExp("https:\/\/xinhetian\.github\.io\/academic-website-template\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

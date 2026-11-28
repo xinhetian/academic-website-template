@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Research – Xinhe Tian</title>
+<title>Research – Your Name</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,7 +31,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./favicon.png" rel="icon" type="image/png">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -73,7 +72,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Xinhe Tian</span>
+    <span class="navbar-title">Your Name</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -129,19 +128,19 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="pub-layout">
 <div class="pub-profile">
-<p><img src="assets/images/Profile.jpg" class="pub-photo img-fluid"></p>
-<section id="xinhe-tian" class="level2">
-<h2 class="anchored" data-anchor-id="xinhe-tian">Xinhe Tian</h2>
-<p>Ph.D.&nbsp;Student</p>
-<p>Information Science</p>
-<p>Cornell University</p>
+<img id="pub-photo" class="pub-photo" src="assets/images/Profile.jpg" alt="Profile portrait">
+
+<h2 id="pub-name" class="anchored">Your Name</h2>
+
+<p id="pub-title">Ph.D. Student</p>
+
+<p id="pub-discipline">Your Major</p>
+
+<p id="pub-university">Your University</p>
+
 <hr>
-<ul class="pub-social-links" id="pub-social-links">
-  <li><i class="fa-solid fa-location-dot"></i> Ithaca, NY</li>
-  <li><i class="fa-solid fa-envelope"></i>
-    <a href="mailto:xt246@cornell.edu">Email</a>
-  </li>
-</ul>
+
+<ul class="pub-social-links" id="pub-social-links"></ul>
 
 <script src="homepage-content.js"></script>
 
@@ -149,6 +148,28 @@ ul.task-list li input[type="checkbox"] {
 (() => {
   const data = window.homepageContent;
   if (!data) return;
+
+  // Synchronize profile information
+
+  document.getElementById("pub-name").textContent =
+    data.name || "Your Name";
+
+  document.getElementById("pub-title").textContent =
+    data.title || "Ph.D. Student";
+
+  document.getElementById("pub-discipline").textContent =
+    data.discipline || "Your Major";
+
+  document.getElementById("pub-university").textContent =
+    data.university || "Your University";
+
+  const photo = document.getElementById("pub-photo");
+
+  photo.src = data.photo || "assets/images/Profile.jpg";
+
+  photo.alt = data.photoAlt || "Profile portrait";
+
+  // Synchronize contact information
 
   const icons = {
     email: "fa-solid fa-envelope",
@@ -163,52 +184,65 @@ ul.task-list li input[type="checkbox"] {
 
   function addRow(icon, label, url) {
     const li = document.createElement("li");
+
     const i = document.createElement("i");
     i.className = icon;
     li.append(i);
 
     const valid = /^(https?:|mailto:)/i.test(url || "");
-    const text = document.createElement(valid ? "a" : "span");
+
+    const text = document.createElement(
+      valid ? "a" : "span"
+    );
+
     text.textContent = label;
+
     if (valid) text.href = url;
+
     li.append(text);
     list.append(li);
   }
 
-  addRow("fa-solid fa-location-dot", data.location);
+  addRow(
+    "fa-solid fa-location-dot",
+    data.location || "City, Country"
+  );
 
   (data.links || []).forEach(link => {
-    addRow(icons[link.icon] || icons.email, link.label, link.url);
+    addRow(
+      icons[link.icon] || icons.email,
+      link.label,
+      link.url
+    );
   });
 })();
 </script>
-</section>
 </div>
 <section id="research" class="level1 pub-main">
 <h1>Research</h1>
 <section id="publications" class="level2">
 <h2 class="anchored" data-anchor-id="publications">Publications</h2>
-<p><span class="paper-title">Reader Practices with AI-Generated Illustrations from Visual Scaffolds to Interpretive Anchors</span><br>
-<strong>Xinhe Tian</strong>, Xianyi Li, Ran Feng, and Lee Humphreys<br>
-<em>HAI 2026</em> <a href="https://doi.org/10.1145/3841580.3845693" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
-<p><span class="paper-title">Exploring the Effects of Real-Time Machine Translation and Transcription on Non-Native Speakers During Online Interviews</span><br>
-<strong>Xinhe Tian</strong>, Xianyi Li, Hongdi Xu, and Susan R. Fussell<br>
-<em>CSCW Companion 2025</em> <a href="https://doi.org/10.1145/3715070.3749255" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
-<p><span class="paper-title">Assessing Human Evaluations of Cover Letters Written or Edited by AI and Non-Native English Speakers</span><br>
-<strong>Xinhe Tian</strong>, Harim M. Hahn, Madelyn K. Leon Carangui, Yujia Si, Junyi Chen, Xianyi Li, and Susan R. Fussell<br>
-<em>GROUP Companion 2025</em> <a href="https://doi.org/10.1145/3688828.3699644" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
-<p><span class="paper-title">Could Chinese Users Recognize Social Bots? Exploratory Research Based on Twitter Data</span><br>
-<strong>Xinhe Tian</strong> and Susan R. Fussell<br>
-<em>HCI International 2024 Posters</em> <a href="https://doi.org/10.1007/978-3-031-61966-3_17" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
+<p><span class="paper-title">Your First Publication Title</span><br>
+<strong>Your Name</strong>, Author Two, and Author Three<br>
+<em>[Conference or Journal Name], 2026</em> <a href="https://doi.org/" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
+<p><span class="paper-title">Your Second Publication Title</span><br>
+Author One, <strong>Your Name</strong>, and Author Three<br>
+<em>[Conference or Journal Name], 2025</em> <a href="https://doi.org/" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
+<p><span class="paper-title">Your Third Publication Title</span><br>
+<strong>Your Name</strong> and Author Two<br>
+<em>[Conference or Journal Name], 2025</em> <a href="https://doi.org/" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
+<p><span class="paper-title">Your Fourth Publication Title</span><br>
+<strong>Your Name</strong>, Author Two, and Author Three<br>
+<em>[Conference or Journal Name], 2024</em> <a href="https://doi.org/" class="paper-doi" target="_blank" rel="noopener">DOI</a></p>
 </section>
 <section id="refereed-conference-papers" class="level2">
 <h2 class="anchored" data-anchor-id="refereed-conference-papers">Refereed Conference Papers</h2>
-<p><span class="paper-title">Exploring the Test Anxiety Types, Emotional Intensity, and User Engagement Behavior in an Online Community</span><br>
-<strong>Xinhe Tian</strong><br>
-<em>International Communication Association (ICA), 2023</em></p>
-<p><span class="paper-title">Is News Still “News”? Study on News Value Concept in the Internet Era: Based on News Award-Winning Works of China News Award (2006–2018)</span><br>
-Lingbo Tu, Jiayi Gong, and <strong>Xinhe Tian</strong><br>
-<em>International Association for Media and Communication Research (IAMCR), 2020</em></p>
+<p><span class="paper-title">Your Conference Paper Title</span><br>
+<strong>Your Name</strong><br>
+<em>[Conference Name], 2024</em></p>
+<p><span class="paper-title">Your Second Conference Paper Title</span><br>
+Author One, Author Two, and <strong>Your Name</strong><br>
+<em>[Conference Name], 2023</em></p>
 </section>
 </section>
 </div>
@@ -289,7 +323,7 @@ Lingbo Tu, Jiayi Gong, and <strong>Xinhe Tian</strong><br>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/xinhetian\.github\.io\/");
+        var filterRegex = new RegExp("https:\/\/xinhetian\.github\.io\/academic-website-template\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

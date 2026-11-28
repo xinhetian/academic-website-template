@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Homepage Editor · Xinhe Tian</title>
+    <title>Homepage Editor</title>
 
     <style>
         * {
@@ -171,9 +171,10 @@
         </p>
 
         <p class="hint">
-            This is a local editing and export tool.
+            This editor allows you to customize your academic
+            website without directly editing JavaScript.
             Changes are not automatically published or written
-            directly to your project files.
+            to your project files.
         </p>
 
         <div class="actions">
@@ -193,20 +194,41 @@
 
             <ol>
                 <li>
+                    Customize your profile information,
+                    contact links, biography, and recent updates
+                    using the editor below.
+                </li>
+
+                <li>
                     Click "Export homepage-content.js".
                 </li>
 
                 <li>
-                    Move the downloaded file to the project
-                    root directory and replace the existing file:
-                    E:\Cornell PhD\Projects\websites\xinhetian.github.io\homepage-content.js.
+                    Move the downloaded file to your website's
+                    project root directory and replace the existing
+                    <code>homepage-content.js</code> file.
                 </li>
 
                 <li>
-                    Run <code>quarto render</code> or
-                    <code>quarto preview</code> in the project directory.
-                    To update the live website, follow your usual
-                    deployment process.
+                    If you have changed your name, update
+                    <code>website.title</code> in
+                    <code>_quarto.yml</code> to match your new name.
+                    This controls the website title displayed
+                    in the navigation bar on other pages.
+                </li>
+
+                <li>
+                    Run <code>quarto preview</code> in your
+                    project directory to preview the website,
+                    or run <code>quarto render</code> to generate
+                    the website files.
+                </li>
+
+                <li>
+                    If your website is hosted on GitHub Pages
+                    using Quarto, run
+                    <code>quarto publish gh-pages</code>
+                    to publish your changes.
                 </li>
             </ol>
 
@@ -214,6 +236,16 @@
                 Uploaded profile photos are saved within the
                 exported content file. The editor does not
                 upload photos to external services.
+            </p>
+
+            <p class="hint">
+                Profile information is shared across the
+                Homepage, Research, and Teaching pages.
+                Research publications and teaching experiences
+                can be customized separately in
+                <code>Research.qmd</code> and
+                <code>teaching.qmd</code>.
+                Replace <code>CV.pdf</code> with your own CV.
             </p>
         </details>
     </header>
@@ -230,27 +262,44 @@
 
                 <label>
                     Name
-                    <input data-field="name">
+                    <input
+                        data-field="name"
+                        placeholder="Your Name">
                 </label>
 
                 <label>
                     Position
-                    <input data-field="title">
+                    <input
+                        data-field="title"
+                        placeholder="Ph.D. Student">
                 </label>
 
                 <label>
-                    Department / Affiliation
-                    <input data-field="discipline">
+                    Department / Major
+                    <input
+                        data-field="discipline"
+                        placeholder="Your Major">
+                </label>
+
+                <label>
+                    University / Institution
+                    <input
+                        data-field="university"
+                        placeholder="Your University">
                 </label>
 
                 <label>
                     Location
-                    <input data-field="location">
+                    <input
+                        data-field="location"
+                        placeholder="City, State or Country">
                 </label>
 
                 <label>
                     Profile Photo Path or URL
-                    <input data-field="photo">
+                    <input
+                        data-field="photo"
+                        placeholder="assets/images/Profile.jpg">
                 </label>
 
                 <label>
@@ -263,10 +312,20 @@
 
                 <label>
                     Profile Photo Alt Text
-                    <input data-field="photoAlt">
+                    <input
+                        data-field="photoAlt"
+                        placeholder="Profile portrait">
                 </label>
 
                 <div id="links"></div>
+
+                <p class="hint">
+                    Enter your own contact and academic profile
+                    URLs. Use mailto: followed by your email
+                    address for email links.
+                    Empty URLs will be displayed as plain text.
+                    Remove any links that you do not need.
+                </p>
 
                 <button type="button" id="add-link">
                     Add Contact Link
@@ -286,7 +345,10 @@
 
                 <label>
                     Biography
-                    <textarea id="about" rows="9"></textarea>
+                    <textarea
+                        id="about"
+                        rows="9"
+                        placeholder="Introduce yourself and describe your research interests."></textarea>
                 </label>
             </fieldset>
 
@@ -294,6 +356,12 @@
 
             <fieldset>
                 <legend>Recent Updates</legend>
+
+                <p class="hint">
+                    Share recent publications, presentations,
+                    awards, research activities, and other
+                    academic achievements.
+                </p>
 
                 <p class="hint">
                     Arrange updates in their intended display order.
@@ -318,6 +386,8 @@
             <p class="hint">
                 You can use the mouse wheel, scrollbar,
                 and navigation buttons within the preview.
+                Changes made here are temporary until you
+                export and replace the content file.
             </p>
 
             <iframe
